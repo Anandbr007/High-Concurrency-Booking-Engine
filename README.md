@@ -1,4 +1,4 @@
-# High-Concurrency Booking Engine: P1 and P2
+# High-Concurrency Booking Engine: 
 
 | File | Purpose |
 |---|---|
@@ -205,7 +205,6 @@ Attributes: `event_id` (PK), `gateway`, `gateway_event_id`, `payment_id` (FK), `
 | `payment_webhook_event (gateway, gateway_event_id)` UNIQUE | idempotency gate |
 
 ## 5. P2: shows at a theatre on a date
-
 ```sql
 SET @theatre_id = 1;
 SET @show_date  = CURDATE();
@@ -225,7 +224,7 @@ ORDER BY m.title, ms.language, ms.format, ms.start_time;
 
 The plan reads `screen` by `theatre_id`, then seeks `movie_show` on the `(screen_id, show_date)` prefix, so no scan is needed. `queries.sql` also has the grouped, one-row-per-movie version for the UI and the "next 7 dates" date-picker query.
 
-## 6. Proving it (suggested load test)
+## 6. Proving it 
 
 Fire N concurrent clients (for example k6 or a Python thread pool) at the same 4 seats of one show. Then run the audit queries at the end of `concurrency.sql` and check:
 
